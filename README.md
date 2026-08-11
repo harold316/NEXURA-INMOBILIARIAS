@@ -7,6 +7,8 @@ Producto de **Sofy Tech** para inmobiliarias y usuarios en **Trinidad, Beni (Bol
 
 Repo: [harold316/NEXURA-INMOBILIARIAS](https://github.com/harold316/NEXURA-INMOBILIARIAS)
 
+[Portafolio + CV](./PORTFOLIO.md) · [App Play Store SofyTech](https://play.google.com/store/apps/details?id=com.trinidad.restaurant_app)
+
 ---
 
 ## Qué es
