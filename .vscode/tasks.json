@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Launch Emulator and Wait",
+      "type": "shell",
+      "command": "& '${workspaceFolder}\\scripts\\start-android-emulator.ps1' -Avd Medium_Phone",
+      "options": {
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+        },
+        "env": {
+          "ANDROID_HOME": "C:\\Users\\HAROLD\\AppData\\Local\\Android\\Sdk",
+          "ANDROID_SDK_ROOT": "C:\\Users\\HAROLD\\AppData\\Local\\Android\\Sdk",
+          "JAVA_HOME": "C:\\Program Files\\ojdkbuild\\java-17-openjdk-17.0.3.0.6-1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Medium Phone",
+      "type": "shell",
+      "command": "& '${workspaceFolder}\\scripts\\start-android-emulator.ps1' -Avd Medium_Phone",
+      "options": {
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+        },
+        "env": {
+          "ANDROID_HOME": "C:\\Users\\HAROLD\\AppData\\Local\\Android\\Sdk",
+          "ANDROID_SDK_ROOT": "C:\\Users\\HAROLD\\AppData\\Local\\Android\\Sdk",
+          "JAVA_HOME": "C:\\Program Files\\ojdkbuild\\java-17-openjdk-17.0.3.0.6-1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Debug Android (build + emulator + run)",
+      "type": "shell",
+      "command": "& '${workspaceFolder}\\scripts\\debug-android.ps1'",
+      "options": {
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+        },
+        "env": {
+          "ANDROID_HOME": "C:\\Users\\HAROLD\\AppData\\Local\\Android\\Sdk",
+          "ANDROID_SDK_ROOT": "C:\\Users\\HAROLD\\AppData\\Local\\Android\\Sdk",
+          "JAVA_HOME": "C:\\Program Files\\ojdkbuild\\java-17-openjdk-17.0.3.0.6-1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Stop Android Emulator",
+      "type": "shell",
+      "command": "$adb = \"$env:LOCALAPPDATA\\Android\\Sdk\\platform-tools\\adb.exe\"; & $adb emu kill 2>$null; Start-Sleep -Seconds 1; Get-Process -Name 'qemu-system-x86_64','emulator' -ErrorAction SilentlyContinue | Stop-Process -Force; Write-Host 'Emulador detenido. CPU liberada.'",
+      "options": {
+        "shell": {
+          "executable": "powershell.exe",
+          "args": ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

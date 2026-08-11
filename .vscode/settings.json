@@ -1,0 +1,146 @@
+{
+  "dart.flutterSdkPath": "D:\\flutter",
+  "dart.lineLength": 80,
+
+  "editor.formatOnSave": false,
+  "editor.minimap.enabled": false,
+  "editor.bracketPairColorization.enabled": false,
+  "editor.guides.indentation": false,
+  "editor.semanticHighlighting.enabled": false,
+  "editor.quickSuggestions": {
+    "other": "off",
+    "comments": "off",
+    "strings": "off"
+  },
+  "editor.suggestOnTriggerCharacters": false,
+  "editor.parameterHints.enabled": false,
+  "editor.hover.delay": 800,
+  "editor.codeLens": false,
+  "editor.renderWhitespace": "none",
+  "editor.smoothScrolling": false,
+  "editor.cursorBlinking": "solid",
+  "breadcrumbs.enabled": false,
+  "workbench.enableExperiments": false,
+  "workbench.editor.enablePreview": false,
+  "extensions.autoUpdate": false,
+  "extensions.autoCheckUpdates": false,
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "manual",
+
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/build/**": true,
+    "**/.dart_tool/**": true,
+    "**/android/.gradle/**": true,
+    "**/android/app/build/**": true,
+    "**/.idea/**": true,
+    "**/ios/**": true,
+    "**/linux/**": true,
+    "**/macos/**": true,
+    "**/windows/**": true,
+    "**/coverage/**": true,
+    "**/.pub-cache/**": true,
+    "**/DevCache/**": true
+  },
+  "files.exclude": {
+    "**/.dart_tool": true,
+    "**/build": true,
+    "**/.idea": true
+  },
+  "search.exclude": {
+    "**/build": true,
+    "**/.dart_tool": true,
+    "**/android/.gradle": true,
+    "**/.idea": true,
+    "**/coverage": true,
+    "**/ios": true,
+    "**/linux": true,
+    "**/macos": true,
+    "**/windows": true
+  },
+  "search.followSymlinks": false,
+
+  "git.autofetch": false,
+  "git.autorefresh": false,
+  "git.decorations.enabled": false,
+  "scm.diffDecorations": "none",
+
+  "dart.analyzeMemory": 1024,
+  "dart.closingLabels": false,
+  "dart.previewFlutterUiGuides": false,
+  "dart.flutterHotReloadOnSave": "never",
+  "dart.flutterHotRestartOnSave": "never",
+  "dart.showTodos": false,
+  "dart.analysisExcludedFolders": [
+    "build",
+    ".dart_tool",
+    "android",
+    "ios",
+    "linux",
+    "macos",
+    "windows",
+    "web",
+    "scripts"
+  ],
+  "dart.flutterCustomEmulators": [
+    {
+      "id": "medium_phone",
+      "name": "Medium Phone",
+      "executable": "C:\\Users\\HAROLD\\AppData\\Local\\Android\\Sdk\\emulator\\emulator",
+      "args": [
+        "-avd",
+        "Medium_Phone",
+        "-gpu",
+        "swiftshader_indirect",
+        "-no-snapshot",
+        "-memory",
+        "1280",
+        "-cores",
+        "2",
+        "-no-audio",
+        "-no-boot-anim",
+        "-netdelay",
+        "none",
+        "-netspeed",
+        "full"
+      ]
+    }
+  ],
+
+  "java.jdt.ls.java.home": "C:\\Program Files\\ojdkbuild\\java-17-openjdk-17.0.3.0.6-1",
+  "java.import.gradle.java.home": "C:\\Program Files\\ojdkbuild\\java-17-openjdk-17.0.3.0.6-1",
+  "java.import.gradle.version": "wrapper",
+  "java.configuration.updateBuildConfiguration": "disabled",
+  "java.autobuild.enabled": false,
+  "java.import.gradle.enabled": false,
+  "java.server.launchMode": "LightWeight",
+  "java.jdt.ls.vmargs": "-XX:+UseSerialGC -Xmx512m -Xms128m -Dsun.zip.disableMemoryMapping=true",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "C:\\Program Files\\ojdkbuild\\java-17-openjdk-17.0.3.0.6-1",
+      "default": true
+    }
+  ],
+
+  "gradle.nestedProjects": false,
+  "gradle.autoDetect": "off",
+  "java.compile.nullAnalysis.mode": "disabled",
+
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell": {
+      "source": "PowerShell",
+      "args": ["-NoLogo", "-ExecutionPolicy", "Bypass"]
+    }
+  },
+  "terminal.integrated.env.windows": {
+    "ANDROID_HOME": "${env:LOCALAPPDATA}\\Android\\Sdk",
+    "ANDROID_SDK_ROOT": "${env:LOCALAPPDATA}\\Android\\Sdk",
+    "JAVA_HOME": "C:\\Program Files\\ojdkbuild\\java-17-openjdk-17.0.3.0.6-1",
+    "GRADLE_OPTS": "-Dorg.gradle.daemon=true -Dorg.gradle.parallel=false -Dorg.gradle.workers.max=1",
+    "PATH": "C:\\Program Files\\nodejs;${env:APPDATA}\\npm;C:\\Program Files\\ojdkbuild\\java-17-openjdk-17.0.3.0.6-1\\bin;${env:LOCALAPPDATA}\\Android\\Sdk\\platform-tools;${env:LOCALAPPDATA}\\Android\\Sdk\\emulator;${env:LOCALAPPDATA}\\Android\\Sdk\\cmdline-tools\\latest\\bin;${env:PATH}"
+  }
+}
+

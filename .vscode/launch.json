@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "NEXURA (Chrome) — debug rápido",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "toolArgs": ["--dart-define=FIREBASE_OPTIONAL=true"]
+    },
+    {
+      "name": "NEXURA (Android) — emulador ya encendido",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "emulator-5554",
+      "toolArgs": ["--dart-define=FIREBASE_OPTIONAL=true", "--no-enable-impeller"]
+    },
+    {
+      "name": "NEXURA (Android) — arrancar emulador + debug",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "preLaunchTask": "Launch Emulator and Wait",
+      "deviceId": "emulator-5554",
+      "toolArgs": ["--dart-define=FIREBASE_OPTIONAL=true", "--no-enable-impeller"]
+    },
+    {
+      "name": "NEXURA (elegir dispositivo)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=FIREBASE_OPTIONAL=true", "--no-enable-impeller"]
+    }
+  ]
+}
