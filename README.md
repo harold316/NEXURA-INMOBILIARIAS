@@ -1,30 +1,79 @@
 # NEXURA — Plataforma Inmobiliaria
 
-Aplicación móvil Android en Flutter para inmobiliarias, con Firebase, Riverpod, GoRouter y Material 3.
+App Flutter de **compra, venta, alquiler y renta** de propiedades.  
+Producto de **Sofy Tech** para inmobiliarias y usuarios en **Trinidad, Beni (Bolivia)** y la región.
 
-## Arquitectura
+**Autor:** Harold · **Empresa:** Sofy Tech · **Ubicación:** Trinidad, Beni, Bolivia  
 
-```
-lib/
-  core/          # Tema, router, constantes, errores, extensiones
-  models/        # Entidades de dominio (User, Property, Message…)
-  services/      # Firebase Auth, Firestore, Storage, FCM, Cache
-  repositories/  # Capa de acceso a datos + reglas de negocio
-  providers/     # Estado global (Riverpod)
-  screens/       # Pantallas por feature
-  widgets/       # UI reutilizable
-  utils/         # Validadores y helpers (WhatsApp, Maps, share)
-```
+Repo: [harold316/NEXURA-INMOBILIARIAS](https://github.com/harold316/NEXURA-INMOBILIARIAS)
 
-Se eligió **Riverpod** frente a Provider por mejor testabilidad, composición y escalabilidad en Clean Architecture.
+---
+
+## Qué es
+
+NEXURA conecta compradores, inquilinos, agentes y administradores en una sola app:
+
+- Publicación y búsqueda de inmuebles
+- Favoritos, mensajes y contacto (WhatsApp / teléfono)
+- Paneles de agente y administrador
+- Mapas, galería, notificaciones y modo claro/oscuro
+
+---
+
+## Stack
+
+| Área | Tecnología |
+|------|------------|
+| App | Flutter · Dart 3.11+ · Material 3 |
+| Estado / rutas | Riverpod · go_router |
+| Backend | Firebase Auth · Firestore · Storage · FCM |
+| Mapas | Google Maps · map_launcher |
+| UI | Google Fonts · Shimmer · fl_chart · photo_view · carousel_slider |
+| Extra | image_picker · share_plus · SharedPreferences · local notifications |
+
+---
 
 ## Roles
 
 | Rol | Capacidades |
 |-----|-------------|
-| **Administrador** | CRUD completo, aprobar propiedades, cambiar estados, administrar usuarios, dashboard |
+| **Administrador** | CRUD completo, aprobar propiedades, estados, usuarios, dashboard con KPIs |
 | **Agente** | Registrar/editar sus propiedades, fotos/video, responder consultas |
-| **Usuario** | Registro, favoritos, contacto WhatsApp/teléfono/mensaje, navegación guest |
+| **Usuario** | Registro, favoritos, contacto WhatsApp/teléfono/mensaje |
+| **Guest** | Navegar y explorar sin cuenta |
+
+---
+
+## Características
+
+- Home: banner, buscador, categorías, recientes, destacadas, más vistas, FAB WhatsApp
+- Buscador avanzado + búsqueda en tiempo real + paginación / infinite scroll
+- Detalle: galería con zoom, Google Maps, Directions, compartir, favoritos, llamar, WhatsApp, solicitar info, similares
+- Favoritos, mensajes, perfil, dark/light mode
+- Panel admin con KPIs y gráficos (`fl_chart`)
+- Panel agente + formulario con multi-imagen, video e indicador de carga
+- Cache local, pull-to-refresh, skeleton loading
+- Notificaciones in-app + FCM (`users.fcmTokens`)
+
+---
+
+## Arquitectura
+
+```text
+lib/
+  core/          # Tema, router, constantes, errores, extensiones
+  models/        # User, Property, Message…
+  services/      # Auth, Firestore, Storage, FCM, Cache
+  repositories/  # Acceso a datos + reglas de negocio
+  providers/     # Estado global (Riverpod)
+  screens/       # Pantallas por feature
+  widgets/       # UI reutilizable
+  utils/         # Validadores, WhatsApp, Maps, share
+```
+
+Flujo: **Services → Repositories → Providers → UI** (orientado a Clean Architecture).
+
+---
 
 ## Colecciones Firestore
 
@@ -33,20 +82,27 @@ Se eligió **Riverpod** frente a Provider por mejor testabilidad, composición y
 - `favorites`
 - `messages`
 - `notifications`
-- `banners` (opcional, banners del home)
+- `banners` (opcional)
 
-## Configuración Firebase (obligatorio)
+---
+
+## Inicio rápido
+
+```bash
+flutter pub get
+flutter run
+```
+
+### Firebase (obligatorio)
 
 1. Crea un proyecto en [Firebase Console](https://console.firebase.google.com/).
 2. Activa **Authentication** (Email/Password), **Firestore**, **Storage** y **Cloud Messaging**.
-3. Desde la raíz del proyecto:
+3. Configura FlutterFire:
 
 ```bash
 dart pub global activate flutterfire_cli
 flutterfire configure
 ```
-
-Esto regenerará `lib/firebase_options.dart` y `android/app/google-services.json`.
 
 4. Despliega reglas e índices:
 
@@ -54,55 +110,52 @@ Esto regenerará `lib/firebase_options.dart` y `android/app/google-services.json
 firebase deploy --only firestore:rules,firestore:indexes,storage
 ```
 
-5. Google Maps: crea una API Key en Google Cloud (Maps SDK for Android) y reemplázala en:
+5. Google Maps: API Key en  
+   `android/app/src/main/AndroidManifest.xml` → `com.google.android.geo.API_KEY`
 
-`android/app/src/main/AndroidManifest.xml` → `com.google.android.geo.API_KEY`
+6. WhatsApp/teléfono por defecto en `lib/core/constants/app_constants.dart`.
 
-6. Ajusta WhatsApp/teléfono por defecto en `lib/core/constants/app_constants.dart`.
-
-## Primer administrador
+### Primer administrador
 
 1. Registra un usuario desde la app.
-2. En Firestore, edita el documento `users/{uid}` y cambia `role` a `admin`.
+2. En Firestore, en `users/{uid}`, cambia `role` a `admin` (o `agent`).
 3. Cierra sesión y vuelve a entrar.
 
-Para agentes: cambia `role` a `agent`.
+---
 
-## Ejecutar
+## Notificaciones push
 
-```bash
-flutter pub get
-flutter run
-```
+Los eventos escriben en `notifications`.  
+Para push real, despliega una **Cloud Function** que lea esos documentos/triggers y envíe FCM con los tokens guardados.
 
-## Funcionalidades incluidas
-
-- Home: banner, buscador, categorías, recientes, destacadas, más vistas, FAB WhatsApp
-- Buscador avanzado + búsqueda en tiempo real + infinite scroll / paginación
-- Detalle: galería con zoom, Google Maps, Directions, compartir, favoritos, llamar, WhatsApp, solicitar info, similares
-- Favoritos, mensajes, perfil, dark/light mode
-- Panel admin con KPIs y gráficos (`fl_chart`)
-- Panel agente + formulario completo con multi-imagen, video e indicador de carga
-- Cache local (`SharedPreferences`), pull-to-refresh, skeleton loading
-- Notificaciones in-app + FCM (tokens en `users.fcmTokens`)
-
-## Notificaciones push en producción
-
-Los eventos (nueva propiedad, cambio de estado, destacada) escriben en `notifications`.  
-Para push real a dispositivos, despliega una **Cloud Function** que lea esos documentos / triggers de Firestore y envíe FCM usando los tokens guardados.
-
-## Índices
-
-Si Firestore solicita un índice compuesto al filtrar, usa el enlace del error o despliega `firebase/firestore.indexes.json`.
+---
 
 ## Calidad
 
 - Modelos tipados + `Equatable`
 - Errores centralizados (`AppFailure`)
 - Validaciones de formularios
-- Separación Services → Repositories → Providers → UI
-- Principios SOLID aplicados en repositorios y servicios
+- Separación clara de capas y principios SOLID en repositorios/servicios
+
+```bash
+flutter analyze
+flutter test
+```
+
+---
+
+## Relacionado (Sofy Tech)
+
+| Proyecto | Descripción |
+|----------|-------------|
+| [trinidad-beni-guide](https://github.com/harold316/trinidad-beni-guide) | Portal turístico-comercial de Trinidad |
+| [restaurantes-trinidad-](https://github.com/harold316/restaurantes-trinidad-) | App de pedidos y restaurantes |
+| [agenda_medica_2026](https://github.com/harold316/agenda_medica_2026) | Agenda médica Flutter |
+| [mi-pagina-web](https://github.com/harold316/mi-pagina-web) | Sitio corporativo Sofy Tech |
+
+---
 
 ## Licencia
 
-Uso interno / privado — NEXURA.
+© Sofy Tech — Trinidad, Beni, Bolivia  
+Uso privado / comercial. `publish_to: 'none'`.
